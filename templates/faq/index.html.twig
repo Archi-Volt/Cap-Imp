@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FAQ{% endblock %}
+
+{% block body %}
+
+    <h1>FAQ</h1>
+    <div class="faq">
+        {% for item in faq %}
+            <div class="faq-item">
+                <h2>{{ item.question }}</h2>
+                {{ item.answer|raw  }}
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

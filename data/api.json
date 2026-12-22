@@ -1,0 +1,1302 @@
+[
+    {
+        "date-time": "2026-04-22 16:29:56",
+        "request": "\/api\/v1\/product",
+        "error": "An exception occurred in the driver: SQLSTATE[08006] [7] connection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.229), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.229\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", SSL encryption\nconnection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.229), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.229\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", no encryption"
+    },
+    {
+        "date-time": "2026-04-22 16:31:43",
+        "request": "\/api\/v1\/product",
+        "error": "An exception occurred in the driver: SQLSTATE[08006] [7] connection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.231), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.231\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", SSL encryption\nconnection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.231), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.231\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", no encryption"
+    },
+    {
+        "date-time": "2026-04-23 12:32:36",
+        "request": "\/api\/v1\/product",
+        "error": "An exception occurred in the driver: SQLSTATE[08006] [7] connection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.230), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.230\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", SSL encryption\nconnection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.230), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.230\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", no encryption"
+    },
+    {
+        "date-time": "2026-04-24 09:46:35",
+        "request": "\/api\/v1\/product",
+        "error": "An exception occurred in the driver: SQLSTATE[08006] [7] connection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.226), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.226\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", SSL encryption\nconnection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.226), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.226\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", no encryption"
+    },
+    {
+        "date-time": "2026-04-24 09:47:55",
+        "request": "\/api\/v1\/product",
+        "error": "An exception occurred in the driver: SQLSTATE[08006] [7] connection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.230), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.230\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", SSL encryption\nconnection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.230), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.230\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", no encryption"
+    },
+    {
+        "date-time": "2026-10-21 08:36:33",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 08:36:33",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 08:36:33",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 08:36:33",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 08:36:33",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:14",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:14",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:14",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:14",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:14",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:48",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:48",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:48",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:48",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:15:48",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:16:50",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:16:50",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:16:50",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:16:50",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:16:50",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:22:23",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:22:23",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:22:23",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:22:23",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:22:23",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:25:34",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:25:34",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:25:34",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:25:34",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:25:34",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:27:24",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:27:24",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:27:24",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:27:24",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:27:24",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:28:10",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:28:10",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:28:10",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:28:10",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:28:10",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:04",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:04",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:04",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:04",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:04",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:51",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:51",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:51",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:52",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:30:52",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:31:55",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:31:55",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:31:55",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:31:55",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:31:56",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:37:09",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:37:09",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:37:09",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:37:09",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:37:09",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:42:22",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:42:22",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:42:22",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:42:22",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:42:22",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:43:20",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:43:20",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:43:20",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:43:20",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:43:20",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:45:12",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:45:12",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:45:12",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:45:12",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:45:12",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:13",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:13",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:13",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:13",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:13",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:41",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:41",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:41",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:41",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:46:41",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:49:33",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:49:33",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:49:33",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:49:33",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:49:33",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:53:12",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:53:12",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:53:12",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:53:12",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 09:53:12",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:08:53",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:08:53",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:08:53",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:08:53",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:08:53",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:11:05",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:13:06",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:27:47",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:29:10",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:32:50",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 12:34:04",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:32:28",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:37:34",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:38:38",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:39:01",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:40:43",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:41:48",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:42:47",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:52:49",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:55:23",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:56:51",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:58:12",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 14:59:19",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:00:40",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:01:55",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:02:59",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:04:27",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:06:22",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:09:50",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:10:41",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:11:40",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:17:01",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:23:39",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:24:26",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:26:27",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Environment variable not found: \"CONTACT_MAIL\"."
+    },
+    {
+        "date-time": "2026-10-21 15:49:02",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 15:50:35",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 15:50:35",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Access Denied by #[IsGranted(\"ROLE_ADMIN\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 15:50:35",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 15:50:35",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 15:51:26",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 15:51:26",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "Access Denied by #[IsGranted(\"ROLE_ADMIN\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 15:51:27",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 15:51:27",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:01:15",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:01:15",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:02:58",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:02:59",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:04:19",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:04:19",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:08:22",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:08:22",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:09:51",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:09:51",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:10:39",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:10:39",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:13:11",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:13:12",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "An exception occurred in the driver: SQLSTATE[08006] [7] connection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.229), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.229\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", SSL encryption\nconnection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.229), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.229\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", no encryption"
+    },
+    {
+        "date-time": "2026-10-21 16:15:02",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:15:03",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "An exception occurred in the driver: SQLSTATE[08006] [7] connection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.224), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.224\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", SSL encryption\nconnection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.224), port 7720 failed: FATAL:  no pg_hba.conf entry for host \"91.208.207.224\", user \"REDACTED_USER\", database \"REDACTED_DB_test\", no encryption"
+    },
+    {
+        "date-time": "2026-10-21 16:15:36",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:15:37",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "An exception occurred in the driver: SQLSTATE[08006] [7] connection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.226), port 7720 failed: FATAL:  password authentication failed for user \"REDACTED_USER\"\nconnection to server at \"REDACTED_DB-postgresql.services.clever-cloud.com\" (91.208.207.226), port 7720 failed: FATAL:  password authentication failed for user \"REDACTED_USER\""
+    },
+    {
+        "date-time": "2026-10-21 16:16:54",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:16:54",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:18:35",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:21:06",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:23:04",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:25:22",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:26:47",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:28:47",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:32:43",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:32:43",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:37:00",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:37:00",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:37:54",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:37:55",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:39:27",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:39:28",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:39:49",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:39:49",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:44:09",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:44:09",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:44:44",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:44:44",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:45:13",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:45:14",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:45:26",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:45:26",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:48:29",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:48:29",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:48:56",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:48:56",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:52:21",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:52:21",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:53:06",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:53:07",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:55:43",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:55:43",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 16:56:27",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 16:56:27",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 17:13:30",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 17:13:30",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 17:13:30",
+        "request": "\/api\/test\/admin",
+        "error": "Access Denied by #[IsGranted(\"ROLE_ADMIN\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 17:13:30",
+        "request": "\/api\/test\/admin",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 17:13:31",
+        "request": "\/api\/test\/admin",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 17:19:41",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 17:19:41",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 17:19:41",
+        "request": "\/api\/test\/admin",
+        "error": "Access Denied by #[IsGranted(\"ROLE_ADMIN\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 17:19:41",
+        "request": "\/api\/test\/admin",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 17:19:41",
+        "request": "\/api\/test\/admin",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 17:22:59",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 17:22:59",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-21 17:24:53",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-21 17:24:53",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-26 10:00:58",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:00:58",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-26 10:05:08",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:05:08",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-26 10:06:05",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:06:05",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-26 10:06:26",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-26 10:06:38",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:06:39",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-26 10:07:23",
+        "request": "\/api\/test\/auth",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-26 10:09:22",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:09:28",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:09:42",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:09:46",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:10:10",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:11:12",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:12:02",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:12:12",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:12:20",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:12:30",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:13:45",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied by #[IsGranted(\"IS_AUTHENTICATED_FULLY\")] on controller"
+    },
+    {
+        "date-time": "2026-10-26 10:13:45",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "You cannot refresh a user from the EntityUserProvider that does not contain an identifier. The user object has to be serialized with its own identifier mapped by Doctrine."
+    },
+    {
+        "date-time": "2026-10-26 11:14:28",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:14:44",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:14:57",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:15:16",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:15:26",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:15:32",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:15:44",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:15:53",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:16:21",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:16:51",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:17:18",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:18:22",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:18:34",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:18:44",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:18:56",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:19:05",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:19:36",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:19:43",
+        "request": "\/api\/v1\/tracker\/get",
+        "error": "Call to a member function getUserIdentifier() on null"
+    },
+    {
+        "date-time": "2026-10-26 11:24:40",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:25:05",
+        "request": "\/api\/test\/auth",
+        "error": "Access Denied."
+    },
+    {
+        "date-time": "2026-10-26 11:30:06",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "App\\Controller\\TrackerController::show(): Argument #1 ($id) must be of type int, string given, called in \/home\/david\/Code\/Cap-Imp\/Cap-Imp\/vendor\/symfony\/http-kernel\/HttpKernel.php on line 183"
+    },
+    {
+        "date-time": "2026-10-26 13:18:53",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "App\\Controller\\TrackerController::show(): Argument #1 ($id) must be of type int, string given, called in \/home\/david\/Code\/Cap-Imp\/Cap-Imp\/vendor\/symfony\/http-kernel\/HttpKernel.php on line 183"
+    },
+    {
+        "date-time": "2026-10-26 13:28:57",
+        "request": "\/api\/v1\/tracker\/clear",
+        "error": "App\\Controller\\TrackerController::show(): Argument #1 ($id) must be of type int, string given, called in \/home\/david\/Code\/Cap-Imp\/Cap-Imp\/vendor\/symfony\/http-kernel\/HttpKernel.php on line 183"
+    },
+    {
+        "date-time": "2026-10-26 17:02:49",
+        "request": "\/api\/v1\/tracker\/rank",
+        "error": "Too few arguments to function App\\Service\\RankingService::__construct(), 0 passed in \/home\/david\/Code\/Cap-Imp\/Cap-Imp\/src\/Controller\/RankingController.php on line 36 and exactly 2 expected"
+    }
+]

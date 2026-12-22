@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tunnel Configuration Schema",
+  "description": "Schema de validation pour la configuration du tunnel de création (config/tunnel/config.json)",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/definitions/step"
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "step": {
+      "type": "object",
+      "required": ["step"],
+      "additionalProperties": true,
+      "properties": {
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Numéro de l'étape (unique)"
+        },
+        "tab_title": {
+          "type": "string",
+          "description": "Titre de l'onglet"
+        },
+        "title": {
+          "type": "string",
+          "description": "Titre principal de l'étape"
+        },
+        "desc": {
+          "type": "string",
+          "description": "Description de l'étape"
+        },
+        "image_1": {
+          "type": "string",
+          "description": "URL de l'image 1"
+        },
+        "image_2": {
+          "type": "string",
+          "description": "URL de l'image 2"
+        },
+        "image_3": {
+          "type": "string",
+          "description": "URL de l'image 3"
+        },
+        "image_easy": {
+          "type": "string",
+          "description": "URL de l'image easy"
+        },
+        "text_1": {
+          "type": "string",
+          "description": "Texte 1"
+        },
+        "text_2": {
+          "type": "string",
+          "description": "Texte 2"
+        },
+        "text_3": {
+          "type": "string",
+          "description": "Texte 3"
+        },
+        "text_IA1": {
+          "type": "string",
+          "description": "Texte IA 1"
+        },
+        "text_IA2": {
+          "type": "string",
+          "description": "Texte IA 2"
+        },
+        "text_IA3": {
+          "type": "string",
+          "description": "Texte IA 3"
+        },
+        "text_IA4": {
+          "type": "string",
+          "description": "Texte IA 4"
+        },
+        "text_IA5": {
+          "type": "string",
+          "description": "Texte IA 5"
+        },
+        "text_IA6": {
+          "type": "string",
+          "description": "Texte IA 6"
+        },
+        "exemple": {
+          "type": "string",
+          "description": "Exemple"
+        },
+        "mail_object": {
+          "type": "string",
+          "description": "Objet du mail"
+        },
+        "mail_body": {
+          "type": "string",
+          "description": "Corps du mail"
+        },
+        "button_next": {
+          "type": "string",
+          "description": "Libellé du bouton Suivant"
+        },
+        "button_validate": {
+          "type": "string",
+          "description": "Libellé du bouton Valider"
+        },
+        "button_mailto": {
+          "type": "string",
+          "description": "Libellé du bouton mailto"
+        },
+        "text_button_mailto": {
+          "type": "string",
+          "description": "Texte du bouton mailto"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "image": {"type": "string"},
+                "text": {"type": "string"}
+              },
+              "additionalProperties": true
+            }
+          },
+          "description": "Liste des tags"
+        },
+        "button_1_image": {
+          "type": "string",
+          "description": "Image du bouton 1"
+        },
+        "button_1_title": {
+          "type": "string",
+          "description": "Titre du bouton 1"
+        },
+        "button_1_value": {
+          "type": "string",
+          "description": "Valeur du bouton 1"
+        },
+        "button_2_image": {
+          "type": "string",
+          "description": "Image du bouton 2"
+        },
+        "button_2_title": {
+          "type": "string",
+          "description": "Titre du bouton 2"
+        },
+        "button_2_value": {
+          "type": "string",
+          "description": "Valeur du bouton 2"
+        },
+        "button_3_image": {
+          "type": "string",
+          "description": "Image du bouton 3"
+        },
+        "button_3_title": {
+          "type": "string",
+          "description": "Titre du bouton 3"
+        },
+        "button_3_value": {
+          "type": "string",
+          "description": "Valeur du bouton 3"
+        }
+      }
+    }
+  }
+}

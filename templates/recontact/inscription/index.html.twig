@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+    <div class="example-wrapper">
+        <h2>{{ 'mailregistered'|trans({}, 'messages') }}</h2>
+        <p>{{ 'thanksforregistered'|trans({}, 'messages') }}</p>
+        
+        {% if success %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

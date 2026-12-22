@@ -1,0 +1,11 @@
+PHPUnit 10.5.67 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.4
+Configuration: /home/david/Code/Cap-Imp/Cap-Imp/phpunit.xml
+
+DDDDDD                                                              6 / 6 (100%)
+
+Time: 00:00.579, Memory: 40.50 MB
+
+OK, but there were issues!
+Tests: 6, Assertions: 6, Deprecations: 2.

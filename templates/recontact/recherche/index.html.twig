@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recherche{% endblock %}
+
+{% block body %}
+    <div class="example-wrapper">
+    <h2>Résultat de votre recherche</h2>
+   {% for contact in contact %}{# Contenu de la table #}
+        <th > {{ contact.emailcontact}} {{ contact.consent}} <hr></th>
+    {% endfor %}
+{% endblock %}

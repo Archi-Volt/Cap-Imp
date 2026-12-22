@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %} 
+{% block title %}Accueil test{% endblock %}
+{% block body %}
+<div class="container">
+  <!--Image -->
+    <div class="carousel">
+      <div class="carousel-inner">
+        <img class="opacity-75" src="{{ asset('images/Lego.jpg') }}" style="width:100%" alt="Illustration lego de collègues collaborant devant un ordinateur" loading="lazy">          
+        <div class=" carousel-caption text-center" style="top:40%">
+          <h1 class="citation">La première plateforme qui rend la data accessible à tous les collaborateurs</h1>
+          <!--Accès aux informations sur le projet-->
+          <a class="btn btn-lg btn-outline-primary text-white" href="https://archi-volt.eu/cap-imp/" aria-label="En savoir plus sur le projet Cap-Imp sur le site Archi-Volt">En savoir plus</a>
+        </div>
+      </div>
+    </div>
+  <!--End -->
+
+  <!-- Textes issus du site Archi-volt -->
+  <div class="row my-5" >
+    <h1 class=" text ">Expérimentez une nouvelle façon de travailler avec les données</h1>
+
+    <div class="col-lg-3">
+      <p class="lead fw-bold">Règles de gouvernance</p>
+      <UL>
+        <li>Accès aux données</li>
+        <li>Préconisations d’usage</li>
+        <li>Respect des réglementations (RGPD…)</li>
+        <li>Ethique</li>
+      </UL>
+    </div>
+    
+    <div class="col-lg-3">
+      <p class="lead fw-bold">Cataloque de produits data </p>
+      <UL>
+        <li>Données brutes, modèles, rapports, tutos,prompts,...</li>
+        <li>Prêts à être utilisés</li>
+        <li>Documentés : concepts métiers, cycle de vie, propriétaires…</li>
+      </UL>
+    </div>
+
+    <div class="col-lg-3">
+      <p class="lead fw-bold">Diffusion</p>
+      <UL>
+        <li>Promotion des produits data</li>
+        <li>Collaboration</li>
+        <li>Recherche facilitée de cas d’usages</li>
+      </UL>
+    </div>
+
+     <div class="col-lg-3">
+      <p class="lead fw-bold">Catégorisation</p>
+      <UL>
+        <li>Système de tags métiers</li>
+        <li>Qualité</li>
+        <li>Durée de vie</li>
+        <li>Valeur métier</li>
+      </UL>
+    </div>
+
+  </div>
+    <div class="row">
+      <!-- Image -->
+      <div class="text-end">
+        <img src="{{ asset('images/FT-vendee-couleur-2023.jpg') }}" style="width:20%" alt="Logo French Tech Vendee" loading="lazy">
+      </div>
+      <!-- end -->
+      <h1 class=" text ">Découvrez les avantages de la plateforme pour vos collaborateurs</h1>
+      <div class="col-lg-6">
+        <p class="lead fw-bold">Collaborateur</p>
+          <UL>
+            <li>Recherche en langage naturel</li>
+            <li>Catalogue produit simple et lisible</li>
+            <li>Accès aux produits facile </li>
+          </UL>
+      </div>
+
+      <div class="col-lg-6">
+        <p class="lead fw-bold">Dirigeant</p>
+          <UL>
+            <li>Fiabilisation des outils de décision stratégique</li>
+            <li>Réduction de la charge liée à la gouvernance des données</li>
+            <li>Favorisation de l’innovation par les données</li>
+            <li>De-silotage « data » de votre organisation</li>
+          </UL>
+      </div>
+      
+      <div class="col-lg-6">
+        <p class="lead fw-bold">Data office</p>
+          <UL>
+            <li>Animation de la communauté data</li>
+            <li>Monitoring de la qualité des données par les usages</li>
+            <li>Aide à la conformité</li>
+            <li>Data Governance As Code</li>
+            <li>Implémentation du Data Mesh supervision plane</li>
+          </UL>
+      </div>
+
+      <div class="col-lg-6">
+        <br>
+        <p class="lead fw-bold">Créateur de produit data</p>
+          <UL>
+            <li>Partage de produits data simple </li>
+            <li>Valorisation de vos travaux</li>
+            <li>Amélioration de la confiance dans les usages </li>
+            <li>Création d’une communauté d’utilisateurs de vos produits</li>
+          </UL>
+      </div>
+    </div>
+  <!--end-->
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{
+  "seek": {
+    "weight": 1
+  },
+  "time": {
+    "weight": 1,
+    "max": 30
+  },
+  "click": {
+    "weight": 1
+  },
+  "open": {
+    "weight": 1
+  },
+  "create_product": 4.0,
+  "product_per_page": 20
+}

@@ -1,0 +1,263 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin-page-title'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>{{ 'admin-page-header'|trans }}</h1>
+        <button type="button" class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#addUserModal" aria-label="Ajouter un nouvel utilisateur">
+            {{ 'admin-button-add-user'|trans }}
+        </button>
+    </div>
+
+    <table class="table table-striped table-bordered w-100">
+        <thead class="table-light">
+            <tr>
+                <th>{{ 'admin-table-username'|trans }}</th>
+                <th>{{ 'admin-table-profiles'|trans }}</th>
+                <th>{{ 'admin-table-domains'|trans }}</th>
+                <th>{{ 'admin-table-actions'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>{{ user.username }}</td> 
+                    <td>
+                        <button type="button" class="btn btn-primary text-white btn-sm" data-bs-toggle="modal" data-bs-target="#changeprofileModal-{{ user.id }}" aria-label="Modifier les profils de {{ user.username }}">
+                            {{ 'admin-button-change-profile'|trans }}
+                        </button>
+                        {{ user.profiles | join(', ') }}
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-primary text-white btn-sm" data-bs-toggle="modal" data-bs-target="#changedomainModal-{{ user.id }}" aria-label="Modifier les domaines de {{ user.username }}">
+                            {{ 'admin-button-change-domain'|trans }}
+                        </button>
+                        {{ user.domains | join(', ') }}
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-primary text-white btn-sm" data-bs-toggle="modal" data-bs-target="#changePasswordModal-{{ user.id }}" aria-label="Changer le mot de passe de {{ user.username }}">
+                            {{ 'admin-button-change-password'|trans }}
+                        </button>
+
+
+                        <!-- Modal changer mot de passe -->
+                        <div class="modal fade" id="changePasswordModal-{{ user.id }}" tabindex="-1" role="dialog" aria-labelledby="changePasswordLabel-{{ user.id }}" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <form method="POST" action="{{ path('app_admin-change_password', {'id': user.id}) }}" aria-label="Formulaire de changement de mot de passe pour {{ user.username }}">
+                                        <div class="modal-header">
+                                            <h2 class="modal-title" id="changePasswordLabel-{{ user.id }}">{{ 'admin-modal-change-password-title'|trans({'%username%': user.username}) }}</h2>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer la modale"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                                <label for="newPassword-{{ user.id }}" class="form-label">{{ 'admin-modal-new-password'|trans }}</label>
+                                                <input type="password" class="form-control" id="newPassword-{{ user.id }}" name="new_password" required minlength="1" aria-required="true">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="confirmPassword-{{ user.id }}" class="form-label">{{ 'admin-modal-confirm-password'|trans }}</label>
+                                                <input type="password" class="form-control" id="confirmPassword-{{ user.id }}" name="confirm_password" required minlength="1" aria-required="true">
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Annuler">{{ 'admin-modal-cancel'|trans }}</button>
+                                            <button type="submit" class="btn btn-primary text-white" aria-label="Enregistrer les modifications">{{ 'admin-modal-save-changes'|trans }}</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Modal Change Profiles -->
+                        <div class="modal fade" id="changeprofileModal-{{ user.id }}" tabindex="-1" aria-labelledby="changeprofileLabel-{{ user.id }}" aria-hidden="true" role="dialog">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <form method="POST" id="ProfileForm-{{ user.id }}" action="{{ path('app_admin-change_profile', {'id': user.id}) }}" aria-label="Formulaire de modification des profils pour {{ user.username }}">
+                                        <div class="modal-header">
+                                            <h3 class="modal-title" id="changeprofileLabel-{{ user.id }}">{{ 'admin-modal-change-profile-title'|trans({'%username%': user.username}) }}</h3>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer la modale"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                            {% if profilesList is defined and profilesList is not empty %} 
+                                                <fieldset>
+                                                    <legend class="visually-hidden">{{ 'admin-modal-change-profile-title'|trans({'%username%': user.username}) }}</legend>
+                                                    {% for profileName in profilesList %} 
+                                                        <div class="form-check">
+                                                            <input
+                                                                class="form-check-input"
+                                                                type="checkbox"
+                                                                name="profiles[]"
+                                                                id="id-{{ user.id }}-{{ profileName|replace({' ': '-'})  }}"
+                                                                value="{{ profileName }}"
+                                                                {# Si le profil est dans les profils du user #}
+                                                                {% if user.profiles is defined and profileName in user.profiles %}
+                                                                    checked="checked"
+                                                                    data-initial-state="checked"
+                                                                {% else %}
+                                                                    data-initial-state="unchecked"
+                                                                {% endif %}
+                                                            >
+                                                            <label class="form-check-label" for="id-{{ user.id }}-{{ profileName|replace({' ': '-'})  }}"> 
+                                                                {{ profileName }}
+                                                            </label>
+                                                        </div>
+                                                    {% endfor %}
+                                                </fieldset>
+                                            {% endif %} 
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="dismissProfileButton-{{ user.id }}" aria-label="Annuler">{{ 'admin-modal-cancel'|trans }}</button>
+                                            <button type="submit" class="btn btn-primary text-white" aria-label="Enregistrer les modifications des profils">{{ 'admin-modal-save-changes'|trans }}</button>
+                                        </div>
+                                        <script>
+                                            document.addEventListener('DOMContentLoaded', function() {
+                                                const dismissProfileButton = document.getElementById('dismissProfileButton-{{ user.id }}');
+                                                const profileForm = document.getElementById('ProfileForm-{{ user.id }}');
+                                                dismissProfileButton.addEventListener('click', function() {
+                                                    // Réinitialiser toutes les cases à cocher
+                                                    const checkboxes = profileForm.querySelectorAll('input[type="checkbox"]');
+                                                    checkboxes.forEach(checkbox => {
+                                                        const initialState = checkbox.getAttribute('data-initial-state');
+                                                        checkbox.checked = (initialState === 'checked');
+                                                        
+                                                    });
+                                                });
+                                            });
+                                        </script>
+                                    </form>                                       
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Modal Change Domains -->
+                        <div class="modal fade" id="changedomainModal-{{ user.id }}" tabindex="-1" aria-labelledby="changedomainLabel-{{ user.id }}" aria-hidden="true" role="dialog">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <form method="POST" id="DomainForm-{{ user.id }}" action="{{ path('app_admin-change_domain', {'id': user.id}) }}" aria-label="Formulaire de modification des domaines pour {{ user.username }}">
+                                        <div class="modal-header">
+                                            <h4 class="modal-title" id="changedomainLabel-{{ user.id }}">{{ 'admin-modal-change-domain-title'|trans({'%username%': user.username}) }}</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer la modale"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                            {% if domainsList is defined and domainsList is not empty %} 
+                                                <fieldset>
+                                                    <legend class="visually-hidden">{{ 'admin-modal-change-domain-title'|trans({'%username%': user.username}) }}</legend>
+                                                    {% for domainName in domainsList %} 
+                                                        <div class="form-check">
+                                                            <input
+                                                                class="form-check-input"
+                                                                type="checkbox"
+                                                                name="domains[]"
+                                                                id="id-{{ user.id }}-{{ domainName|replace({' ': '-'}) }}"
+                                                                value="{{ domainName }}"
+                                                                {# Si le domaine est dans les domaines du user #}
+                                                                {% if user.domains is defined and domainName in user.domains %}
+                                                                    checked="checked"
+                                                                    data-initial-state="checked"
+                                                                {% else %}
+                                                                    data-initial-state="unchecked"
+                                                                {% endif %}
+                                                            >
+                                                            <label class="form-check-label" for="id-{{ user.id }}-{{ domainName|replace({' ': '-'}) }}"> 
+                                                                {{ domainName }}
+                                                            </label>
+                                                        </div>
+                                                    {% endfor %}
+                                                </fieldset>
+                                            {% endif %} 
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="dismissDomainButton-{{ user.id }}" aria-label="Annuler">{{ 'admin-modal-cancel'|trans }}</button>
+                                            <button type="submit" class="btn btn-primary text-white" aria-label="Enregistrer les modifications des domaines">{{ 'admin-modal-save-changes'|trans }}</button>
+                                        </div>
+                                        <script>
+                                            document.addEventListener('DOMContentLoaded', function() {
+                                                const dismissDomainButton = document.getElementById('dismissDomainButton-{{ user.id }}');
+                                                const domainForm = document.getElementById('DomainForm-{{ user.id }}');
+                                                dismissDomainButton.addEventListener('click', function() {
+                                                    // Réinitialiser toutes les cases à cocher
+                                                    const checkboxes = domainForm.querySelectorAll('input[type="checkbox"]');
+                                                    checkboxes.forEach(checkbox => {
+                                                        const initialState = checkbox.getAttribute('data-initial-state');
+                                                        checkbox.checked = (initialState === 'checked');
+                                                        
+                                                    });
+                                                });
+                                            });
+                                        </script>
+                                    </form>                                       
+                                </div>
+                            </div>
+                        </div>
+                    <button type="button" class="btn btn-primary text-white btn-sm" data-bs-toggle="modal" data-bs-target="#deleteUserModal-{{ user.id }}" aria-label="Supprimer l'utilisateur {{ user.username }}">
+                          {{ 'admin-button-delete-user'|trans }}
+                     </button>
+                      <!-- Modal de confirmation de suppression -->
+                      <div class="modal fade" id="deleteUserModal-{{ user.id }}" tabindex="-1" aria-labelledby="deleteUserLabel-{{ user.id }}" aria-hidden="true" role="dialog">
+                          <div class="modal-dialog">
+                              <div class="modal-content">
+                                  <form method="POST" action="{{ path('app_admin-delete_user', {'id': user.id}) }}" aria-label="Formulaire de suppression de l'utilisateur {{ user.username }}">
+                                      <div class="modal-header">
+                                          <h4 class="modal-title" id="deleteUserLabel-{{ user.id }}">{{ 'admin-modal-delete-title'|trans({'%username%': user.username}) }}</h4>
+                                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer la modale"></button>
+                                      </div>
+                                      <div class="modal-body">
+                                          <p>{{ 'admin-modal-delete-confirm'|trans({'%username%': user.username}) }}</p>
+                                      </div>
+                                      <div class="modal-footer">
+                                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Annuler">{{ 'admin-modal-cancel'|trans }}</button>
+                                          <button type="submit" class="btn btn-danger text-white" aria-label="Supprimer définitivement l'utilisateur {{ user.username }}">{{ 'admin-modal-delete'|trans }}</button>
+                                      </div>
+                                  </form>
+                              </div>
+                          </div>
+                      </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="2">{{ 'admin-table-no-users'|trans }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Modal Ajouter un utilisateur -->
+    <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserLabel" aria-hidden="true" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="POST" action="{{ path('app_admin-add_user') }}" aria-label="Formulaire d'ajout d'un nouvel utilisateur">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addUserLabel">{{ 'admin-modal-add-user-title'|trans }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer la modale"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">{{ 'admin-modal-username'|trans }}</label>
+                            <input type="text" class="form-control" id="username" name="username" required aria-required="true">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">{{ 'admin-modal-password'|trans }}</label>
+                            <input type="password" class="form-control" id="password" name="password" aria-required="true">
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">{{ 'admin-modal-confirm-password'|trans }}</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirm_password" aria-required="true">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Annuler">{{ 'admin-modal-cancel'|trans }}</button>
+                        <button type="submit" class="btn btn-primary text-white" aria-label="Ajouter l'utilisateur">{{ 'admin-modal-save'|trans }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+# .htaccess
+
+# Use the front controller as the index file.
+DirectoryIndex index.php
+
+# Disable directory browsing.
+Options -Indexes
+
+# Redirect all requests to the front controller.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect to the front controller.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Disable access to .htaccess files.
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env files.
+<Files .env>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.local files.
+<Files .env.local>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.test files.
+<Files .env.test>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.prod files.
+<Files .env.prod>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.dev files.
+<Files .env.dev>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.local.php files.
+<Files .env.local.php>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.test.php files.
+<Files .env.test.php>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.prod.php files.
+<Files .env.prod.php>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.dev.php files.
+<Files .env.dev.php>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.local.xml files.
+<Files .env.local.xml>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.test.xml files.
+<Files .env.test.xml>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.prod.xml files.
+<Files .env.prod.xml>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disable access to .env.dev.xml files.
+<Files .env.dev.xml>
+    Order allow,deny
+    Deny from all
+</Files>

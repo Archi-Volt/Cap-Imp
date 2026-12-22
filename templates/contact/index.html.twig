@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="example-wrapper">
+    <h3 id="contact-heading">{{ 'recontact'|trans({}, 'messages') }}</h3>
+
+    {{ form_start(form, {'attr': {'aria-labelledby': 'contact-heading', 'aria-label': 'Formulaire de contact'}}) }}
+
+    <div class="mb-3">
+        {{ form_label(form.emailContact, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.emailContact, {'attr': {'class': 'form-control', 'aria-required': 'true', 'aria-describedby': 'emailContact-error'}}) }}
+        <div id="emailContact-error">{{ form_errors(form.emailContact) }}</div>
+    </div>
+
+    <div class="form-check mb-3">
+        {{ form_widget(form.consent, {'attr': {'class': 'form-check-input', 'aria-required': 'true'}}) }}
+        {{ form_label(form.consent, null, {'label_attr': {'class': 'form-check-label'}}) }}
+        {{ form_errors(form.consent) }}
+    </div>
+
+    <div>
+        {{ form_widget(form.save, {'attr': {'class': 'btn btn-primary', 'aria-label': 'Envoyer le message'}}) }}
+    </div>
+
+    {{ form_end(form) }}
+
+    <p><a href="{{ path('app_RGPD') }}" class="link" aria-label="Consulter la politique de confidentialité">{{ 'GDPR'|trans({}, 'messages') }}</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,483 @@
+{% extends 'base.html.twig' %}
+
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+<div id="productCreator-wrapper">
+    <button id="productCreator-back-button" aria-label="Retour à l'étape précédente">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    </button>
+    <div id="productCreator-container">
+        {% for step in introSteps %}
+            <div class="productCreator-step" data-step="{{ step.step }}" data-tab-title="{{ step.tab_title|default('') }}">
+               {% if step.step == 1 %} 
+                    {% if step.image_1 is defined %}
+                        <img src="{{ asset('images/productCreator/' ~ step.image_1) }}" class="productCreator-image" alt="{{ step.title|default('Illustration de l\'étape ' ~ step.step) }}" loading="lazy">
+                    {% endif %}
+                    {% if step.title is defined %}
+                        <h1 class="productCreator-title">{{ step.title }}</h1>
+                    {% endif %} 
+                    {% if step.button_next is defined %}
+                        <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                            {{ step.button_next }}
+                        </button>
+                    {% endif %}
+               {% elseif step.step == 2 %} 
+                    <div class="container mt-5">
+                        <div class="row justify-content-center g-4">
+                            {% for i in 1..3 %}
+                                <div class="col-12 col-sm-4 d-flex justify-content-center">
+                                    <div class="productCreator-choice card text-center p-3"
+                                        data-choice="{{ attribute(step, 'button_' ~ i ~ '_value') }}">
+                                        <img src="{{ asset('images/productCreator/' ~ attribute(step, 'button_' ~ i ~ '_image')) }}"
+                                            class="productCreator-choice-img mb-2"
+                                            alt="{{ attribute(step, 'button_' ~ i ~ '_title')|default('Option ' ~ i) }}" loading="lazy">
+                                        <div class="productCreator-choice-text">
+                                            {{ attribute(step, 'button_' ~ i ~ '_title') }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% if step.title is defined %}
+                        <h2 class="productCreator-title">{{ step.title }}</h2>
+                    {% endif %}
+                {% elseif step.step == 3 %}   
+                    <div class="productCreator-table">
+                        {% for i in 1..3 %}
+                            <div class="productCreator-table-row">
+                                <div class="productCreator-table-cell">
+                                    <img src="{{ asset('images/productCreator/' ~ attribute(step, 'image_' ~ i)) }}"
+                                        class="productCreator-table-img" alt="{{ attribute(step, 'title_' ~ i)|default('Illustration ' ~ i) }}" loading="lazy">
+                                </div>
+                                <div class="productCreator-table-cell productCreator-table-title">
+                                    {{ attribute(step, 'title_' ~ i) is not null ? attribute(step, 'title_' ~ i) : '' }}
+                                </div>
+                                <div class="productCreator-table-cell productCreator-table-text">
+                                    {{ attribute(step, 'text_' ~ i) is not null ? attribute(step, 'text_' ~ i) : '' }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>                
+                    {% if step.button_next is defined %}
+                        <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                            {{ step.button_next }}
+                        </button>
+                    {% endif %}
+                {% elseif step.step == 4 %}
+                    <div class="productCreator-step-content">
+                        {% if step.image_easy is defined %}
+                            <img src="{{ asset('images/productCreator/' ~ step.image_easy) }}" class="productCreator-image" alt="{{ step.title|default('Illustration de l\'étape ' ~ step.step) }}" loading="lazy">
+                        {% endif %}
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description mb-4">{{ step.desc }}</p>
+                        {% endif %}
+
+                        {% if superproducerMail is not null and step.button_mailto is defined and step.text_button_mailto is defined %}
+                            <div class="bottom-zone">
+                                <p class="productCreator-description mb-2">{{ step.text_button_mailto }}</p>
+                                <a href="mailto:{{ superproducerMail }}?subject={{ step.mail_object|url_encode }}&body={{ step.mail_body|url_encode }}" class="productCreator-mailto-button btn btn-primary" aria-label="Contacter {{ superproducerMail }}">
+                                    {{ step.button_mailto }}
+                                </a>
+                            </div>
+                            {% if step.button_next is defined %}
+                                <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                    {{ step.button_next }}
+                                </button>
+                            {% endif %}                         
+                        {% else %}
+                            {% if step.button_next is defined %}
+                                <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                    {{ step.button_next }}
+                                </button>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                {% elseif step.step == 5 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+                        <div class="container mt-4">
+                            <div class="row justify-content-center g-4">
+                                {% set tags = step.tags[0] %}
+                                {% for key, tag in tags %}
+                                    <div class="col-12 col-sm-4 d-flex justify-content-center">
+                                        <div class="productCreator-choice card text-center p-3"
+                                            data-choice="{{ tag.text }}">
+                                            <img src="{{ asset('images/productCreator/' ~ tag.image) }}"
+                                                class="productCreator-choice-img mb-2"
+                                                alt="{{ tag.text }}" loading="lazy">
+                                            <div class="productCreator-choice-text">{{ tag.text }}</div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 6 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+                        <div class="container mt-4">
+                            <div class="row justify-content-center g-4">
+                                {% set tags = step.tags[0] %}
+                                {% for key, tag in tags %}
+                                    <div class="col-12 col-sm-4 d-flex justify-content-center">
+                                        <div class="productCreator-choice card text-center p-3"
+                                            data-choice="{{ tag.text }}">
+                                            <img src="{{ asset('images/productCreator/' ~ tag.image) }}"
+                                                class="productCreator-choice-img mb-2"
+                                                alt="{{ tag.text }}" loading="lazy">
+                                            <div class="productCreator-choice-text">{{ tag.text }}</div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 7 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}{{ step.exemple }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" placeholder="{{ step.exemple }}" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 8 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if urbanplannerMail is not null and step.button_mailto is defined %}
+                            <div class="bottom-zone mb-5">
+                                <a href="mailto:{{ urbanplannerMail }}?subject={{ step.mail_object|url_encode }}&body={{ step.mail_body|url_encode }}" class="productCreator-mailto-button btn btn-primary w-100" aria-label="Contacter {{ urbanplannerMail }}">
+                                    {{ step.button_mailto }}
+                                </a>
+                            </div>
+                        {% endif %}
+                        <div class="container mt-4">
+                            <div class="row justify-content-center g-4">
+                                {% set tags = step.tags[0] %}
+                                {% for key, tag in tags %}
+                                    <div class="col-12 col-sm-4 d-flex justify-content-center">
+                                        <div class="productCreator-choice card text-center p-3"
+                                            data-choice="{{ tag.text }}"
+                                            data-step="8">
+                                            <img src="{{ asset('images/productCreator/' ~ tag.image) }}"
+                                                class="productCreator-choice-img mb-2"
+                                                alt="{{ tag.text }}" loading="lazy">
+                                            <div class="productCreator-choice-text">{{ tag.text }}</div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 9 %}             
+                    <div class="productCreator-step-content">
+                        {% if step.image_easy is defined %}
+                            <img src="{{ asset('images/productCreator/' ~ step.image_easy) }}" class="productCreator-image" alt="{{ step.title|default('Illustration de l\'étape ' ~ step.step) }}" loading="lazy">
+                        {% endif %}
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.text_1 is defined %}
+                            <p class="productCreator-description">{{ step.text_1 }}</p>
+                        {% endif %}
+
+                        {% if step.text_2 is defined %}
+                            <p class="productCreator-description">{{ step.text_2 }}</p>
+                        {% endif %}
+                    </div>
+                    {% if step.button_next is defined %}
+                        <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                            {{ step.button_next }}
+                        </button>
+                    {% endif %}
+                {% elseif step.step == 10 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        <div class="container mt-4">
+                            <div class="row justify-content-center g-4">
+                                {% set tags = step.tags[0] %}
+                                {% for key, tag in tags %}
+                                    <div class="col-12 col-sm-4 d-flex justify-content-center">
+                                        <div class="productCreator-choice card text-center p-3"
+                                            data-choice="{{ tag.text }}"
+                                            data-step="10">
+                                            <img src="{{ asset('images/productCreator/' ~ tag.image) }}"
+                                                class="productCreator-choice-img mb-2"
+                                                alt="{{ tag.text }}" loading="lazy">
+                                            <div class="productCreator-choice-text">{{ tag.text }}</div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 11 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}{{ step.exemple }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" placeholder="{{ step.exemple }}" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 12 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" disabled>
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 13 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" disabled aria-label="Passer à l'étape suivante (désactivé)">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 14 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" disabled aria-label="Passer à l'étape suivante (désactivé)">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 15 %}
+                    <div class="productCreator-step-content text-center">
+                        {% if step.image_easy is defined %}
+                            <img src="{{ asset('images/productCreator/' ~ step.image_easy) }}" class="productCreator-image" alt="{{ step.title|default('Illustration de l\'étape ' ~ step.step) }}" loading="lazy">
+                        {% endif %}
+                        <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% if step.text_1 is defined %}
+                            <p class="productCreator-description mb-4">{{ step.text_1 }}</p>
+                        {% endif %}
+                        {% if step.text_2 is defined %}
+                            <p class="productCreator-description mb-4">{{ step.text_2 }}</p>
+                        {% endif %}
+                        {% if step.button_next is defined %}
+                            <button class="productCreator-next-button btn btn-secondary" aria-label="Passer à l'étape suivante">
+                                {{ step.button_next }}
+                            </button>
+                        {% endif %}
+                    </div>
+                {% elseif step.step == 16 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" disabled aria-label="Passer à l'étape suivante (désactivé)">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 17 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" disabled aria-label="Passer à l'étape suivante (désactivé)">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 18 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.text_1 is defined %}
+                            <p class="productCreator-description">{{ step.text_1 }}</p>
+                        {% endif %}
+                        {% if step.text_2 is defined %}
+                            <p class="productCreator-description-warn">{{ step.text_2 }}</p>
+                        {% endif %}
+                        {% if step.text_3 is defined %}
+                            <p class="productCreator-description-warn">{{ step.text_3 }}</p>
+                        {% endif %}
+                        <textarea class="productCreator-textarea" rows="5" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" disabled aria-label="Passer à l'étape suivante (désactivé)">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                        {% if step.text_IA1 is defined %}
+                            <p class="productCreator-description">{{ step.text_IA1 }}</p>
+                            <UL>
+                        {% endif %}
+                        {% if step.text_IA2 is defined %}
+                            <LI><p class="productCreator-description-warn">{{ step.text_IA2 }}</p>
+                        {% endif %}
+                        {% if step.text_IA3 is defined %}
+                            <LI><p class="productCreator-description-warn">{{ step.text_IA3 }}</p>
+                        {% endif %}
+                        {% if step.text_IA4 is defined %}
+                            <LI><p class="productCreator-description-warn">{{ step.text_IA4 }}</p>
+                        {% endif %}
+                        {% if step.text_IA4 is defined %}
+                            <LI><p class="productCreator-description-warn">{{ step.text_IA5 }}</p>
+                        {% endif %}
+                        {% if step.text_IA6 is defined %}
+                            <LI><p class="productCreator-description-warn">{{ step.text_IA4 }}</p>
+                        {% endif %}
+                        {% if step.text_IA1 is defined %}
+                            </UL>
+                        {% endif %}
+                    </div>
+                {% elseif step.step == 19 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" disabled aria-label="Passer à l'étape suivante (désactivé)">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 20 %}
+                    <div class="productCreator-step-content">
+                        {% if step.title is defined %}
+                            <h2 class="productCreator-title">{{ step.title }}</h2>
+                        {% endif %}
+
+                        {% if step.desc is defined %}
+                            <p class="productCreator-description">{{ step.desc }}</p>
+                        {% endif %}
+
+                        <textarea class="productCreator-textarea" rows="5" aria-label="{{ step.title|default('Description') }} - Entrez votre réponse ici"></textarea>
+
+                        <div class="bottom-zone mt-5">
+                            <button class="productCreator-next-button btn btn-secondary" disabled aria-label="Passer à l'étape suivante (désactivé)">
+                                {{ step.button_next }}
+                            </button>
+                        </div>
+                    </div>
+                {% elseif step.step == 21 %}
+                    <div class="productCreator-step-content step-21-content">
+                        <h2 class="productCreator-title">{{ step.title }}</h2>
+                    </div>
+                    <div class="bottom-zone center step-21-bottom">
+                        <button class="productCreator-validate-button" aria-label="Valider et finaliser la création du produit" style="background-color: #1a365d !important; color: white !important;">{{ step.button_validate }}</button>
+                    </div>
+
+                {% else %}
+                    <h2 class="productCreator-title">Parameter error - Unknown step - see steps in config/tunnel/config.json</h2>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

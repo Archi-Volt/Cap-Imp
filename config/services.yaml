@@ -1,0 +1,72 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    contact_mail: '%env(CONTACT_MAIL)%'
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+    GuzzleHttp\Client:
+        arguments: []
+    App\DataFixtures\:
+        resource: '../src/DataFixtures/*'
+        tags: ['doctrine.fixture']
+    App\DataFixtures\FunctionalTests\:
+        arguments:
+            $connection: '@doctrine.dbal.default_connection'
+        resource: '../src/DataFixtures/FunctionalTests/*'
+        autoconfigure: false #not loaded by doctrine:fixtures:load
+    App\DataFixtures\UnitTests\:
+        resource: '../src/DataFixtures/UnitTests/*'
+        autoconfigure: false #not loaded by doctrine:fixtures:load
+
+    # Configuration services for JSON config loading
+    App\Service\Config\ConfigLoaderInterface:
+        alias: App\Service\Config\JsonConfigLoader
+
+    App\Service\Config\JsonConfigLoader:
+        arguments:
+            $params: '@parameter_bag'
+
+    App\Service\Config\AppConfigService:
+        arguments:
+            $configLoader: '@App\Service\Config\ConfigLoaderInterface'
+            $configPath: 'data/config.json'
+            $schemaPath: 'config/schemas/app-config-schema.json'
+
+    App\Service\Config\TunnelConfigService:
+        arguments:
+            $configLoader: '@App\Service\Config\ConfigLoaderInterface'
+            $configPath: 'config/tunnel/config.json'
+            $schemaPath: 'config/schemas/tunnel-config-schema.json'
+
+    App\Service\Config\RegistreConfigService:
+        arguments:
+            $configLoader: '@App\Service\Config\ConfigLoaderInterface'
+            $configPath: 'config/registre/config.json'
+            $schemaPath: 'config/schemas/registre-config-schema.json'
+
+    App\Service\Config\UserConfigService:
+        arguments:
+            $configLoader: '@App\Service\Config\ConfigLoaderInterface'
+            $configPath: 'config/user/config.json'
+
+    # Aliases pour une injection plus simple
+    App\Service\Config\AppConfig: '@App\Service\Config\AppConfigService'
+    App\Service\Config\TunnelConfig: '@App\Service\Config\TunnelConfigService'
+    App\Service\Config\RegistreConfig: '@App\Service\Config\RegistreConfigService'
+    App\Service\Config\UserConfig: '@App\Service\Config\UserConfigService'

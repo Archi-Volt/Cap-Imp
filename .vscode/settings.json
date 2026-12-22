@@ -1,0 +1,11 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "server": "localhost",
+            "driver": "PostgreSQL",
+            "name": "Cap-imp",
+            "connectString": "postgresql://ulmwt1iluyfabei7kmaj:ugssOZjm3JqNhXE1OzcjGc1OqKbTRb@bmpvymhsf2mmmu4edoyg-postgresql.services.clever-cloud.com:50013/bmpvymhsf2mmmu4edoyg"
+        }
+    ]
+}

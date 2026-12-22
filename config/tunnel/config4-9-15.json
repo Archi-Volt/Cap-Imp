@@ -1,0 +1,32 @@
+[
+ {
+    "step": 4,
+    "tab_title": "Etape 1",
+    "desc": "Au cours de cette étape, nous allons vous demander toutes les informations basiques sur votre produit data",
+    "title": "1. Parlez nous de votre produit",
+    "button_mailto": "Discuter avec un superproducteur",
+    "text_button_mailto": "Vous pouvez aussi bénéficier des conseils d'un producteur confirmé si vous en ressentez le besoin",
+    "mail_object": "Aide pour la creation d'un data product",
+    "mail_body": "Je souhaite avoir de l'aide pour déclarer un produit sur la plateforme Cap-Imp. Pouvez vous me recontacter ?",
+    "button_next": "Suivant",
+    "image_easy": "easy_1.png"
+  },
+  {
+    "step": 9,
+    "tab_title": "Etape 2",
+    "title": "2. Faites sortir votre produit du lot",
+    "text_1": "Au cours de cette étape, vous allez pouvoir proposer des cas d'usage et des écrans de votre produit",
+    "text_2": "Vous pourrez aussi ajouter un nom et une description à votre produit",
+    "button_next": "Suivant",
+    "image_easy": "easy_2.png"
+  },
+  {
+    "step": 15,
+    "tab_title": "Etape 3",
+    "title": "3. Terminez et publiez.",
+    "text_1": "Vous avez pu décrire votre produit dans les deux étapes précédentes.",
+    "text_2": "Voyons maintenant à qui il s'adresse et comment le présenter à vos futurs utilisateurs.",
+    "button_next": "Suivant",
+    "image_easy": "easy_3.png"
+  }
+]

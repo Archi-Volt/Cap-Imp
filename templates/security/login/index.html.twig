@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'login-title'|trans }}{% endblock %}
+
+{% block body %}
+<div class="auth-wrapper">
+    <div class="card shadow-sm p-3" style="width: 100%; max-width: 340px;">
+    {# Ajout de  action="{{ path('app_login') }}" pour rediriger vers la bonne page avec https#}
+        <form method="post" action="{{ path('app_login', {'_scheme': 'https'}) }}" aria-label="Formulaire de connexion">
+            {% if error %}
+                <div id="login-error" class="alert alert-danger py-2 px-3 mb-3 small" role="alert" aria-live="assertive">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            {% if app.user %}
+                <div class="alert alert-info py-2 px-3 mb-3 small">
+                    {{ 'login-already-logged-in'|trans({'%user%': app.user.userIdentifier})|raw }}
+                    <a href="{{ path('app_logout') }}" aria-label="Se déconnecter">{{ 'login-logout'|trans }}</a>
+                </div>
+            {% else %}
+                <div class="alert alert-info py-2 px-3 mb-3 small">
+                    <a href="{{ path('app_contact') }}" aria-label="Créer un compte">{{ 'login-register'|trans }}</a>
+                </div>
+            {% endif %}
+
+            <h1 class="h5 mb-3 text-center">{{ 'login-heading'|trans }}</h1>
+
+            <div class="mb-2">
+                <label for="username" class="form-label small">{{ 'login-username'|trans }}</label>
+                <input type="text" value="{{ last_username }}" name="_username" id="username"
+                       class="form-control form-control-sm" autocomplete="username" required autofocus
+                       aria-required="true" {% if error %}aria-describedby="login-error"{% endif %}>
+            </div>
+
+            <div class="mb-2">
+                <label for="password" class="form-label small">{{ 'login-password'|trans }}</label>
+                <input type="password" name="_password" id="password"
+                       class="form-control form-control-sm" autocomplete="current-password" required
+                       aria-required="true" {% if error %}aria-describedby="login-error"{% endif %}>
+            </div>
+
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection"
+                   value="{{ csrf_token('authenticate') }}">
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                {% if contact_mail is not empty %}
+                    <a href="#" class="small" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" aria-label="Mot de passe oublié">
+                        {{ 'login-forgot-link'|trans }}
+                    </a>
+                {% else %}
+                    <span></span>
+                {% endif %}
+                <button class="btn btn-sm btn-primary" type="submit" aria-label="Se connecter">{{ 'login-submit'|trans }}</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form method="post" action="{{ path('app_forgot_password_mailto') }}" aria-label="Formulaire de récupération de mot de passe">
+        <div class="modal-header">
+          <h5 class="modal-title" id="forgotPasswordModalLabel">{{ 'login-forgot-link'|trans }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer la modale"></button>
+        </div>
+        <div class="modal-body">
+          <label for="forgot_username" class="form-label small">{{ 'login-username'|trans }}</label>
+          <input type="text" name="username" id="forgot_username" class="form-control form-control-sm" required aria-required="true">
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-sm btn-primary" aria-label="Envoyer la demande de réinitialisation">{{ 'login-forgot-submit'|trans }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

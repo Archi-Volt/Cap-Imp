@@ -1,0 +1,283 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'search-page-title'|trans({}, 'messages') }}{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script type="module">
+        window.trackProductUrl = "{{ path('track_Product') }}";
+        import 'ajax';
+    </script>
+{% endblock %}
+{% block body %}
+    <div class="container">
+        <a href="{{ path('app_accueil') }}" class="btn btn-lg btn-primary" aria-label="Retour à l'accueil">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div class="row justify-content-center mt-3">
+            <h1 class="jumbotron-heading text-center">{{ 'search-page-title'|trans({}, 'messages') }}</h1>
+            <p class="lead text-muted text-center mt-4">
+                {{ 'search-product-subtitle'|trans({}, 'messages') }}
+            </p>
+
+            <div class="d-flex align-items-center justify-content-center">
+                <form action="{{ path('app_product_search') }}" method="get" id="searchForm" class="d-flex gap-2" aria-label="Formulaire de recherche">
+                    <input type="text" name="q" placeholder="Ex : Tableau de bord ventes..." value="{{ app.request.query.get('q') }}"
+                           class="form-control flex-grow-1 search-input" aria-label="Rechercher un produit">
+                    <input type="hidden" name="mode" value="extended" id="modeExtended" disabled>
+                    <button type="submit" class="btn btn-primary btn-search" aria-label="Rechercher dans les titres">{{ 'search-in-title'|trans({}, 'messages') }}</button>
+                    <button type="button" class="btn btn-recherche-etendue btn-search"
+                            id="btnEtendue" aria-label="Rechercher dans tous les champs">{{ 'search-in-all-fields'|trans({}, 'messages') }}
+                    </button>
+                </form>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <div class="search-filters">
+                        <!-- filtres -->
+                        <h2 class="fw-bold" id="filters-heading">{{ 'search-filters'|trans({}, 'messages') }}</h2>
+                        <form method="get" id="filterForm" action="{{ path('app_product_search') }}" aria-labelledby="filters-heading">
+                            <label for="minimum-ranking" class="mt-3 d-block">{{ 'search-minimum-ranking'|trans({}, 'messages') }}</label>
+                            <input type="hidden" name="q" value="{{ app.request.query.get('q') }}">
+                            <input type="hidden" name="mode" value="{{ app.request.query.get('mode') }}">
+                            <select id="minimum-ranking" name="minimum-ranking" class="form-select minimum-ranking" aria-label="Note minimale">
+                                <option value=""
+                                        selected>{{ 'search-all'|trans({}, 'messages') }}
+                                </option>
+                                <option value="1"
+                                        {% if selectedRankingMin == '1' %}selected{% endif %}>{{ 'search-ranking-1'|trans({}, 'messages') }}</option>
+                                <option value="2"
+                                        {% if selectedRankingMin == '2' %}selected{% endif %}>{{ 'search-ranking-2'|trans({}, 'messages') }}</option>
+                                <option value="3"
+                                        {% if selectedRankingMin == '3' %}selected{% endif %}>{{ 'search-ranking-3'|trans({}, 'messages') }}</option>
+                                <option value="4"
+                                        {% if selectedRankingMin == '4' %}selected{% endif %}>{{ 'search-ranking-4'|trans({}, 'messages') }}</option>
+                            </select>
+                            <label for="nature" class="mt-3 d-block">{{ 'search-nature'|trans({}, 'messages') }}</label>
+                            <select id="nature" name="nature" class="form-select product-nature" aria-label="Nature du produit">
+                                <option value=""
+                                        selected>{{ 'search-all-nature'|trans({}, 'messages') }}
+                                </option>
+                                {% for value, title in natures %}
+                                    <option value="{{ value }}"
+                                            {% if selectedNature == value %}selected{% endif %}>{{ title }}</option>
+                                {% endfor %}
+                            </select>
+                            <label for="domaine" class="mt-3 d-block">{{ 'search-domaine'|trans({}, 'messages') }}</label>
+                            <select id="domaine" name="domaine" class="form-select domaine" aria-label="Domaine">
+                                <option value=""
+                                        selected>{{ 'search-all'|trans({}, 'messages') }}
+                                </option>
+                                {% for tag, text in domaines %}
+                                    <option value="{{ tag }}"
+                                            {% if selectedDomaine == tag %}selected{% endif %}>{{ text }}</option>
+                                {% endfor %}
+                            </select>
+                            <label for="valide" class="mt-3 d-block">
+                                {{ 'search-products-valide'|trans({}, 'messages') }}
+                            </label>
+                            <select id="valide" name="valide" class="form-select" aria-label="Produits validés">
+                                <option value=""
+                                        {% if valide=="" %}selected{% endif %}>{{ 'search-all'|trans({}, 'messages') }}
+                                </option>
+                                <option value="1"
+                                            {% if valide=="1" %}selected{% endif %}>{{ 'search-yes'|trans({}, 'messages') }}
+                                </option>
+                                <option value="0"
+                                            {% if valide=="0" %}selected{% endif %}>{{ 'search-no'|trans({}, 'messages') }}
+                                </option>
+                            </select>
+                            <label for="libreService" class="mt-3 d-block">
+                                {{ 'search-self-service'|trans({}, 'messages') }}
+                            </label>
+                            <select id="libreService" name="libreService" class="form-select" aria-label="Libre service">
+                                <option value=""
+                                        {% if libreService=="" %}selected{% endif %}>{{ 'search-all'|trans({}, 'messages') }}
+                                </option>
+                                <option value="1"
+                                            {% if libreService=="1" %}selected{% endif %}>{{ 'search-yes'|trans({}, 'messages') }}
+                                </option>
+                                <option value="0"
+                                            {% if libreService=="0" %}selected{% endif %}>{{ 'search-no'|trans({}, 'messages') }}
+                                </option>
+                             </select>
+                            <div class="mt-3 d-flex gap-2">
+                                <button type="submit" class="btn btn-primary" aria-label="Appliquer les filtres de recherche">Appliquer les filtres</button>
+                                <a href="{{ path('app_product_search') }}" class="btn btn-secondary" aria-label="Réinitialiser les filtres">{{ 'search-reset-filters'|trans({}, 'messages') }}</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- produits -->
+                <div class="col-md-9">
+                    <div class="row">
+                        {% if productList is empty %}
+                            <p class="alert alert-warning text-center mt-3">{{ 'search-found-no-match'|trans({}, 'messages') }}</p>
+                        {% endif %}
+                        {% for product in productList|slice(0, productPerPage) %}
+                            <div class="col-md-4 mb-2">
+                                <div class="card h-100 d-flex flex-column productCard" data-id="{{ product.id }}"
+                                     data-product-name="{{ product.productName }}" data-button=''>
+                                    {% set firstScreen = productScreens[product.id] is not empty and productScreens[product.id] is iterable ? productScreens[product.id][0] : null %}
+                                    <img src="{% if firstScreen is not null %}{{ firstScreen }}{% else %}https://via.placeholder.com/300x200?text=No+Image{% endif %}" class="card-img-top"
+                                         alt="{{ product.productName }}" loading="lazy">
+                                    <div class="card-body d-flex flex-column">
+                                        <h3 class="card-title">{{ product.productName }}</h3>
+                                        <p class="card-text flex-grow-1">{{ product.productDescription }}</p>
+                                        <div class="card-footer mt-auto d-flex justify-content-between align-items-center">
+                                            <div class="d-flex align-items-center">
+                                                {% if rankingMax > 0 %}
+                                                    {% set relativeScore = product.ranking %}
+                                                    <span class="me-1">{{ relativeScore|number_format(1) }}</span>
+                                                {% else %}
+                                                    <span class="me-1">-</span>
+                                                {% endif %}
+                                                <img src="{{ asset('images/star.png') }}" alt="Star"
+                                                     style="width: 16px; height: 16px;" loading="lazy">
+                                            </div>
+                                            <button type="button" class="btn btn-primary tracker_click_class"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#productModal{{ product.id }}"
+                                                    data-id="{{ product.id }}"
+                                                    data-product-name="{{ product.productName }}"
+                                                    data-button={{ 'consult'|trans({}, 'messages') }} aria-label="Consulter le produit {{ product.productName }}"> {{ 'consult'|trans({}, 'messages') }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Modal -->
+                            <div class="modal fade" id="productModal{{ product.id }}" tabindex="-1" role="dialog"
+                                 aria-labelledby="productModalLabel{{ product.id }}" aria-hidden="true"
+                                 data-bs-backdrop="true"
+                                 data-bs-keyboard="true">
+                                <div class="modal-dialog modal-dialog-centered modal-xl">
+                                    <div class="modal-content bg-white">
+                                        <div class="modal-body p-5">
+                                            {% if product.productName %}
+                                                <div class="d-flex align-items-center mb-3 justify-content-between flex-wrap">
+                                                    <h2 id="productModalLabel{{ product.id }}" class="mb-0">{{ product.productName }}</h2>
+                                                    <div class="d-flex flex-wrap gap-2">
+                                                        <div class="d-flex flex-wrap gap-2 mb-4">
+                                                            {% if rankingMax > 0 %}
+                                                                {% set relativeScore = (product.ranking / rankingMax * 5) %}
+                                                                <div class="d-flex align-items-center">
+                                                                    <span class="me-1 fw-bold">{{ relativeScore|number_format(1) }}</span>
+                                                                    <img src="{{ asset('images/star.png') }}" alt="Star"
+                                                                         style="width: 16px; height: 16px;" loading="lazy">
+                                                                </div>
+                                                            {% else %}
+                                                                <div class="d-flex align-items-center">
+                                                                    <span class="me-1 fw-bold">-</span>
+                                                                    <img src="{{ asset('images/star.png') }}" alt="Star"
+                                                                         style="width: 16px; height: 16px;" loading="lazy">
+                                                                </div>
+                                                            {% endif %}
+
+                                                            {% if product.nature %}
+                                                                <span class="badge rounded-pill px-3 py-2 text-white badge-nature"
+                                                                      style="background-color: #17a2b8;">
+                                                    {{ product.nature }}
+                                                </span>
+                                                            {% endif %}
+
+                                                            {% if product.domaine %}
+                                                                <span class="badge rounded-pill px-3 py-2 text-white badge-domaine"
+                                                                    style="background-color: #6c757d;">
+                                                                    {{ product.domaine }}
+                                                                </span>
+                                                            {% endif %}
+
+                                                            {% if product.valide %}
+                                                                <span class="badge rounded-pill px-3 py-2 text-white badge-true"
+                                                                    style="background-color: #007bff;">
+                                                                    {{ 'product-valide'|trans }}
+                                                                </span>
+                                                            {% else %}
+                                                                <span class="badge rounded-pill px-3 py-2 text-white badge-false"
+                                                                    style="background-color: #007bff;">
+                                                                    {{ 'product-valide'|trans }}
+                                                                </span>
+                                                            {% endif %}
+                                                            {% if product.url|default('')|trim|length > 0 %}
+                                                            
+                                                                <span class="badge rounded-pill px-3 py-2 text-white badge-true">
+                                                                        {{ 'product-libreservice'|trans }}
+                                                                </span>
+                                                            {% else %}
+                                                                <span class="badge rounded-pill px-3 py-2 text-white badge-false">
+                                                                     {{ 'product-libreservice'|trans }}
+                                                                </span>
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+
+                                            {% if product.productDescription %}
+                                                <p class="lead">{{ product.productDescription }}</p>
+                                            {% endif %}
+
+                                            {% if product.productScreenURL and product.productScreenURL|length > 0 %}
+                                                <div class="row g-3 my-4">
+                                                    {% for imageUrl in productScreens[product.id] ?? [] %}
+                                                        <div class="col-md-6">
+                                                            <img src="{{ imageUrl }}"
+                                                                 alt="{{ 'productpagetitle'|trans }}"
+                                                                 class="img-fluid w-100 rounded shadow-sm" loading="lazy">
+                                                        </div>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+
+                                            {% if product.productInstructions %}
+                                                <div class="mb-3">
+                                                    <h3>{{ 'instructions'|trans }}</h3>
+                                                    <p>{{ product.productInstructions|nl2br }}</p>
+                                                </div>
+                                            {% endif %}
+
+                                            {% if product.productTermsofuse %}
+                                                <div class="mb-3">
+                                                    <h3>{{ 'product-termsofuse'|trans }}</h3>
+                                                    <p>{{ product.productTermsofuse|nl2br }}</p>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="modal-footer d-flex justify-content-between align-items-center px-4">
+                                            <div></div>
+                                            <div class="d-flex gap-2">
+                                                {% if product.url|default('')|trim|length > 0 %}
+                                                    <button
+                                                            class="btn btn-primary tracker_open_class"
+                                                            data-url="{{ product.url }}"
+                                                            data-id="{{ product.id }}"
+                                                            data-product-name="{{ product.productName }}"
+                                                            data-button="{{ 'consult'|trans({}, 'messages') }}"
+                                                            aria-label="Ouvrir {{ product.productName }} dans un nouvel onglet">
+                                                        {{ 'clicktouse'|trans }}
+                                                    </button>
+                                                {% endif %}
+                                                <button type="button" class="btn btn-primary"
+                                                        data-bs-dismiss="modal" aria-label="Fermer la modale">{{ 'close'|trans }}</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div id="productPopup" class="popup-modal" style="display: none;" role="dialog" aria-labelledby="popup-warning" aria-modal="true">
+                        <div class="popup-modal-content">
+                            <h3 id="popup-warning">{{ 'product-popup-modal-content-warning'|trans }}</h3>
+                            <p>{{ 'product-popup-modal-content-text'|trans }}</p>
+                            <button id="confirmPopup"
+                                    class="btn btn-primary" aria-label="Confirmer l'action">{{ 'product-popup-modal-content-confirm'|trans }}</button>
+                            <button id="cancelPopup"
+                                    class="btn btn-secondary" aria-label="Annuler l'action">{{ 'product-popup-modal-content-cancel'|trans }}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

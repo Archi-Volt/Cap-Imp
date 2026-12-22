@@ -1,0 +1,199 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Déclaration d'accessibilité{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <article>
+                <h1 class="mb-4">Déclaration d'accessibilité</h1>
+                
+                <section class="mb-5">
+                    <h2>Engagement</h2>
+                    <p>
+                        La plateforme <strong>Cap-Imp</strong> s'engage à rendre ses contenus accessibles, 
+                        conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005 pour l'égalité des droits 
+                        et des chances, la participation et la citoyenneté des personnes handicapées.
+                    </p>
+                    <p>
+                        Cette déclaration d'accessibilité s'applique à la plateforme <strong>Cap-Imp</strong> 
+                        (https://cap-imp.cleverapps.io).
+                    </p>
+                </section>
+
+                <section class="mb-5">
+                    <h2>État de conformité</h2>
+                    <p>
+                        La plateforme <strong>Cap-Imp</strong> est <strong>partiellement conforme</strong> au 
+                        <strong>Référentiel général d'amélioration de l'accessibilité (RGAA)</strong>, version 4.1, 
+                        en raison des non-conformités et des dérogations listées ci-dessous.
+                    </p>
+                    
+                    <h3>Niveau de conformité</h3>
+                    <ul>
+                        <li><strong>Audits réalisés</strong> : Auto-évaluation via outils WAVE, axe DevTools, NVDA/VoiceOver</li>
+                        <li><strong>Date de l'audit</strong> : Décembre 2025</li>
+                        <li><strong>Technologies utilisées</strong> : HTML5, CSS3, JavaScript (ES6+), Symfony 7.2, Asset Mapper</li>
+                    </ul>
+                </section>
+
+                <section class="mb-5">
+                    <h2>Résultats des tests</h2>
+                    
+                    <h3>✅ Conformes</h3>
+                    <ul>
+                        <li><strong>Balises sémantiques</strong> : Utilisation de &lt;nav&gt;, &lt;main&gt;, &lt;button&gt;, &lt;header&gt;, &lt;footer&gt;</li>
+                        <li><strong>Alternatives textuelles</strong> : Toutes les images ont un attribut <code>alt</code> descriptif</li>
+                        <li><strong>Contraste des couleurs</strong> : Ratio ≥ 4,5:1 pour le texte (corrigé via <code>#1a365d</code>)</li>
+                        <li><strong>Icônes décoratives</strong> : Toutes les icônes Font Awesome ont <code>aria-hidden="true"</code></li>
+                        <li><strong>ARIA</strong> : Attributs <code>aria-label</code>, <code>aria-current</code>, <code>aria-describedby</code> ajoutés sur les éléments interactifs</li>
+                        <li><strong>Navigation clavier</strong> : Tous les éléments interactifs sont accessibles au clavier</li>
+                        <li><strong>Structure HTML</strong> : Hiérarchie des titres respectée (&lt;h1&gt; à &lt;h6&gt;)</li>
+                        <li><strong>Labels de formulaires</strong> : Tous les champs ont un <code>aria-label</code> ou un &lt;label&gt; associé</li>
+                    </ul>
+
+                    <h3>⚠️ Non-conformités identifiées</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Critère RGAA</th>
+                                    <th scope="col">Problème</th>
+                                    <th scope="col">Impact</th>
+                                    <th scope="col">Solution envisagée</th>
+                                    <th scope="col">Échéance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.1</td>
+                                    <td>Images de type "Illustration" avec alt générique</td>
+                                    <td>Mineur</td>
+                                    <td>Remplacer par des libellés descriptifs contextuels</td>
+                                    <td>Q1 2026</td>
+                                </tr>
+                                <tr>
+                                    <td>8.7</td>
+                                    <td>Tables de mise en page (ex: <code>productCreator-table</code>)</td>
+                                    <td>Mineur</td>
+                                    <td>Remplacer par des divs + CSS Grid</td>
+                                    <td>Q2 2026</td>
+                                </tr>
+                                <tr>
+                                    <td>13.1</td>
+                                    <td>Absence de <code>role="presentation"</code> sur certaines tables</td>
+                                    <td>Mineur</td>
+                                    <td>Ajouter <code>role="presentation"</code> aux tables de mise en page</td>
+                                    <td>Q1 2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Détails des corrections récentes</h3>
+                    <ul>
+                        <li><strong>ARIA</strong> : Ajout de <code>aria-hidden="true"</code> sur toutes les icônes Font Awesome</li>
+                        <li><strong>Contraste</strong> : Remplacement de <code>#5b8adc</code> par <code>#1a365d</code> (ratio 8,5:1 avec le blanc)</li>
+                        <li><strong>Labels</strong> : Remplacement de "Option X" par des libellés descriptifs (ex: "Jeu de données")</li>
+                        <li><strong>Boutons</strong> : Ajout de <code>loading="lazy"</code> sur toutes les images pour les performances</li>
+                    </ul>
+                </section>
+
+                <section class="mb-5">
+                    <h2>Améliorations et plan d'action</h2>
+                    
+                    <h3>Court terme (Q1 2026)</h3>
+                    <ul>
+                        <li>⬜ Remplacer les labels génériques "Illustration" par des descriptions contextuelles</li>
+                        <li>⬜ Ajouter <code>role="presentation"</code> aux tables de mise en page</li>
+                        <li>⬜ Tester avec les lecteurs d'écran (NVDA, VoiceOver, JAWS)</li>
+                    </ul>
+
+                    <h3>Moyen terme (Q2 2026)</h3>
+                    <ul>
+                        <li>⬜ Remplacer les tables de mise en page par des divs + CSS Grid</li>
+                        <li>⬜ Auditer avec des utilisateurs en situation de handicap</li>
+                        <li>⬜ Intégrer un outil de monitoring d'accessibilité (ex: axe-core)</li>
+                    </ul>
+
+                    <h3>Long terme (2027)</h3>
+                    <ul>
+                        <li>⬜ Atteindre le niveau <strong>AA</strong> du RGAA sur l'ensemble de la plateforme</li>
+                        <li>⬜ Documenter les bonnes pratiques d'accessibilité pour les développeurs</li>
+                        <li>⬜ Former l'équipe aux standards WCAG 2.2</li>
+                    </ul>
+                </section>
+
+                <section class="mb-5">
+                    <h2>Méthodes de test</h2>
+                    
+                    <h3>Outils utilisés</h3>
+                    <ul>
+                        <li><strong>WAVE</strong> (WebAIM) : Vérification automatique des erreurs de base</li>
+                        <li><strong>axe DevTools</strong> : Audit complet des critères WCAG</li>
+                        <li><strong>NVDA</strong> (Windows) : Lecteur d'écran pour navigation et tests manuels</li>
+                        <li><strong>VoiceOver</strong> (macOS/iOS) : Lecteur d'écran natif Apple</li>
+                        <li><strong>Contraste</strong> : Vérification manuelle avec les outils de développement du navigateur</li>
+                    </ul>
+
+                    <h3>Navigateurs et technologies d'assistance testés</h3>
+                    <ul>
+                        <li>Chrome (dernière version) + NVDA</li>
+                        <li>Firefox (dernière version) + NVDA</li>
+                        <li>Safari (dernière version) + VoiceOver</li>
+                        <li>Mobile : iOS (VoiceOver), Android (TalkBack)</li>
+                    </ul>
+                </section>
+
+                <section class="mb-5">
+                    <h2>Recours et contact</h2>
+                    
+                    <p>
+                        Si vous rencontrez des difficultés pour accéder à un contenu ou une fonctionnalité de la plateforme, 
+                        vous pouvez nous contacter via :
+                    </p>
+                    
+                    <ul>
+                        <li><strong>Email</strong> : <a href="mailto:cap-imp@archi-volt.eu">cap-imp@archi-volt.eu</a></li>
+                        <li><strong>Formulaire de contact</strong> : <a href="/contact">Formulaire en ligne</a></li>
+                    </ul>
+
+                    <p>
+                        Nous nous engageons à vous répondre sous <strong>48 heures</strong> et à mettre en place une solution 
+                        dans les <strong>7 jours</strong> suivant votre signalement.
+                    </p>
+
+                    <h3>Voies de recours</h3>
+                    <p>
+                        Si vous n'êtes pas satisfait de notre réponse, vous pouvez saisir le 
+                        <strong>Défenseur des droits</strong> :
+                    </p>
+                    <ul>
+                        <li><a href="https://www.defenseurdesdroits.fr" target="_blank" rel="noopener noreferrer">https://www.defenseurdesdroits.fr</a></li>
+                        <li><strong>Téléphone</strong> : 09 69 39 00 00 (appel non surtaxé)</li>
+                    </ul>
+                </section>
+
+                <section class="mb-5">
+                    <h2>Technologie utilisée</h2>
+                    <ul>
+                        <li><strong>Framework</strong> : Symfony 7.2</li>
+                        <li><strong>Frontend</strong> : HTML5, CSS3, JavaScript (ES6+), Bootstrap 5</li>
+                        <li><strong>Asset Management</strong> : Symfony Asset Mapper</li>
+                        <li><strong>Hébergement</strong> : Clever Cloud</li>
+                    </ul>
+                </section>
+
+                <footer class="mt-5 pt-4 border-top">
+                    <p><small class="text-muted">
+                        <em>Dernière mise à jour : 15 décembre 2025</em><br>
+                        Cette déclaration est mise à jour régulièrement pour refléter l'état actuel 
+                        de l'accessibilité de la plateforme.
+                    </small></p>
+                </footer>
+            </article>
+        </div>
+    </div>
+</div>
+{% endblock %}

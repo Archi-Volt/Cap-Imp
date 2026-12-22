@@ -1,0 +1,39 @@
+{
+  "name": "cap-imp",
+  "type": "php",
+  "build": {
+    "flavor": "composer"
+  },
+  "runtime": {
+    "version": "8.2"
+  },
+  "deploy": {
+    "build": [
+      "SYMFONY_ENV=prod APP_ENV=prod composer install --no-dev --no-plugins --optimize-autoloader",
+      "php bin/console cache:clear --no-debug",
+      "php bin/console cache:warmup --no-debug",
+      "php bin/console assets:install public",
+      "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration"
+    ]
+  },
+  "addons": {
+    "database": {
+      "plan": "dev",
+      "type": "postgresql"
+    }
+  },
+  "env": {
+    "APP_ENV": "prod",
+    "APP_SECRET": {
+      "generator": "secret"
+    },
+    "DATABASE_URL": {
+      "concat": ["postgresql://", "{CC_POSTGRESQL_USERNAME}", ":", "{CC_POSTGRESQL_PASSWORD}", "@", "{CC_POSTGRESQL_HOST}", ":", "{CC_POSTGRESQL_PORT}", "/", "{CC_POSTGRESQL_DATABASE}"]
+    },
+    "TRUSTED_PROXIES": "127.0.0.1,172.17.0.0/16",
+    "TRUSTED_HOSTS": "^dev\\.cap-imp\\.archi-volt\.eu$|^pp-0f5f8e1e-8d49-4cdf-905d-9461719bdd27\\.cleverapps\\.io$"
+  },
+  "web": {
+    "root": "public"
+  }
+}

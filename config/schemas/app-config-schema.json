@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "App Configuration Schema",
+  "description": "Schema de validation pour la configuration globale de l'application (data/config.json)",
+  "type": "object",
+  "required": ["product_per_page"],
+  "additionalProperties": false,
+  "properties": {
+    "create_product": {
+      "type": ["number", "integer"],
+      "minimum": 0,
+      "description": "Version ou numéro de création du produit"
+    },
+    "product_per_page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Nombre de produits à afficher par page"
+    },
+    "seek": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "type": ["number", "integer"],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration du tracking pour l'action seek"
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "type": ["number", "integer"],
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration du tracking pour le temps"
+    },
+    "click": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "type": ["number", "integer"],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration du tracking pour les clics"
+    },
+    "open": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "type": ["number", "integer"],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration du tracking pour les ouvertures"
+    }
+  }
+}

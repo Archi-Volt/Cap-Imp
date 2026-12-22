@@ -1,0 +1,24 @@
+[
+  {
+    "attribute": "profile",
+    "profiles":[ 
+      {
+        "role_1":{
+          "name":"Producteur"
+        },
+        "role_2":{
+          "name":"Consommateur"
+        },
+        "role_3":{
+          "name":"Data office"
+        },
+        "role_4":{
+          "name":"Data Owner"
+        },
+        "role_5":{
+          "name":"Data Steward"
+        }
+      } 
+    ]
+  }
+]

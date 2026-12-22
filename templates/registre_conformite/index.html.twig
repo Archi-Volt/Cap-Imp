@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'registre-page-title'|trans({}, 'messages') }}{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="col">
+            <a href="{{ path('app_accueil') }}" class="btn btn-lg btn-primary" aria-label="Retour à l'accueil">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <h1 class="jumbotron-heading text-center">{{ 'registre-page-title'|trans({}, 'messages') }}</h1>
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <br><br>
+                    <form method="post" action="{{ path('app_registre_product') }}" aria-label="Formulaire de sélection du registre">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <label for="choice-registre" class="visually-hidden">{{ 'registre-choice'|trans({}, 'messages') }}</label>
+                            <select id="choice-registre" name="choice-registre" class="form-select registre-select" aria-label="Sélectionner un registre">
+                                <option value="" disabled
+                                        {% if typeActuel == "" %}selected{% endif %}>{{ 'registre-choice'|trans({}, 'messages') }}</option>
+                                {% for key, registre in tousLesRegistres %}
+                                    <option value="{{ key }}" {% if typeActuel == key %}selected{% endif %}>
+                                        {{ registre.label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit"
+                                    class="btn btn-primary" aria-label="Générer le registre">{{ 'registre-button-generate'|trans({}, 'messages') }}</button>
+                        </div>
+                    </form>
+
+                    {% if typeActuel and config is not null %}
+                        <br>
+                        <p class="productCreator-description-warn">{{ 'registry-warning1'|trans({}, 'messages') }}</p>
+                        <p class="productCreator-description-warn">{{ 'registry-warning2'|trans({}, 'messages') }}</p>
+                        <p class="productCreator-description-warn">{{ 'registry-warning3'|trans({}, 'messages') }}</p>
+                        <br>
+                        <table class="table table-striped">
+                            <thead>
+                            <tr>
+                                {% for colonne in config.colonnes %}
+                                    <th {% if colonne.style is defined and colonne.style %}style="{{ colonne.style }}"{% endif %}>
+                                        {{ colonne.label }}
+                                    </th>
+                                {% endfor %}
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for produit in produits %}
+                                <tr>
+                                    {% for colonne in config.colonnes %}
+                                        <td>
+                                            {% if colonne.champ is null %}
+                                            {% elseif colonne.champ == 'concepts' %}
+                                                {{ attribute(produit, colonne.champ)|join(', ') }}
+                                            {% else %}
+                                                {{ attribute(produit, colonne.champ) ?? 'registre-value-empty'|trans({}, 'messages') }}                                            {% endif %}
+                                        </td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                        <br>
+                        <div class="text-center">
+                            {% if typeActuel %}
+                                <a href="{{ path('app_registre_exportcsv', {'type': typeActuel}) }}"
+                                   class="btn btn-primary" aria-label="Télécharger le registre au format CSV">
+                                    {{ 'download-csv'|trans({}, 'messages') }}
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

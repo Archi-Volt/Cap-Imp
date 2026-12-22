@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="tests/bootstrap.php">
+    <testsuites>
+        <testsuite name="Config DTOs">
+            <directory>tests/Dto/Config</directory>
+        </testsuite>
+        <testsuite name="Config Services">
+            <directory>tests/Service/Config</directory>
+        </testsuite>
+        <testsuite name="Config Exceptions">
+            <file>tests/Exception/ConfigValidationExceptionTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

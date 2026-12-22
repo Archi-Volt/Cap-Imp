@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*' # Trigger on semver tags (v0.x.y, v1.0.0, etc.)
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Needed to get full git history for changelog
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Install dependencies
+        run: composer install --no-dev --prefer-dist
+
+      - name: Generate Changelog
+        id: changelog
+        uses: metcalfc/changelog-generator@v4.1.1
+        with:
+          from: ${{ github.event.before }}
+          to: ${{ github.sha }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          output: CHANGELOG_ENTRY.md
+
+      - name: Read changelog entry
+        id: read_changelog
+        run: |
+          CHANGELOG_ENTRY=$(cat CHANGELOG_ENTRY.md)
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          echo "$CHANGELOG_ENTRY" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          body: |
+            ## Changelog
+            
+            ${{ steps.read_changelog.outputs.changelog }}
+          draft: false
+          prerelease: false
+          generate_release_notes: false
+
+      - name: Update CHANGELOG.md
+        run: |
+          # Prepend the new entry to CHANGELOG.md
+          echo "# Changelog" > CHANGELOG_NEW.md
+          echo "" >> CHANGELOG_NEW.md
+          echo "## ${{ github.ref_name }} - $(date +'%Y-%m-%d')" >> CHANGELOG_NEW.md
+          echo "" >> CHANGELOG_NEW.md
+          cat CHANGELOG_ENTRY.md >> CHANGELOG_NEW.md
+          echo "" >> CHANGELOG_NEW.md
+          echo "---" >> CHANGELOG_NEW.md
+          echo "" >> CHANGELOG_NEW.md
+          
+          # Append existing changelog (without the first line if it's a duplicate header)
+          if [ -f CHANGELOG.md ]; then
+            tail -n +2 CHANGELOG.md >> CHANGELOG_NEW.md
+          fi
+          
+          # Replace the old changelog
+          mv CHANGELOG_NEW.md CHANGELOG.md
+          
+          # Commit and push the updated CHANGELOG.md
+          git config --local user.email "cap-imp@archi-volt.eu"
+          git config --local user.name "Cap-Imp Release Bot"
+          git add CHANGELOG.md
+          git commit -m "docs: update CHANGELOG for ${{ github.ref_name }}"
+          git push
+
+      - name: Clean up
+        run: rm -f CHANGELOG_ENTRY.md

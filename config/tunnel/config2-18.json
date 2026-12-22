@@ -1,0 +1,31 @@
+[
+  {
+    "step": 2,
+    "tab_title": "Votre proposition",
+    "title": "Que souhaitez vous proposer ?",
+    "button_1_image": "picto-Jeu_donnees-lot1.png",
+    "button_1_title": "Jeu de données",
+    "button_1_value": "database",
+    "button_2_image": "picto-Tableau de bord-lot2.png",
+    "button_2_title": "Tableau de bord",
+    "button_2_value": "dashboard",
+    "button_3_image": "picto-Agent IA-lot2.png",
+    "button_3_title": "Modèle/ Agent IA",
+    "button_3_value": "ia"
+    },
+    {
+    "step": 18,
+    "tab_title": "Etape 3",
+    "title": "Informez vos utilisateurs des conditions d'utilisations.",
+    "text_1": "Indiquez les particularités de votre produit : périodes concernées, secteurs géographiques, secteurs métier, segments clients, ... ",
+    "text_2": "⚠️ Attention : Si l’outil permet d’identifier ou suivre des individus (ex : via des IDs utilisateurs ou des pixels de suivi), le traitement peut nécessiter une base légale autre que l’intérêt légitime (ex : consentement). Vérifiez avec votre DPO",
+    "text_3": "⚠️ Données sensibles : Si vous collectez des données de santé, ethnies, opinions politiques, etc., une analyse d’impact (PIA) est obligatoire. Ce formulaire ne couvre pas ces cas.",
+    "text_IA1": "En cas de produit utilisant de l'IA",
+    "text_IA2": "Niveau de risque : Classifiez votre IA (Inacceptable ❌ / Haut ⚠️ / Limité ✅). Haut risque = AIPD obligatoire.",
+    "text_IA3": "Transparence : Informez les utilisateurs qu’ils interagissent avec une IA.",
+    "text_IA4": "Supervision humaine : Obligatoire si l’IA influence des décisions impactant des individus.",
+    "text_IA5": "Documentation : Fiche descriptive des données + AIPD si risque élevé ou données sensibles.",
+    "text_IA6": "Sécurité : Accès restreint (RBAC), journalisation des requêtes/résultats, correction des biais.",
+    "button_next": "Suivant"
+  }
+]

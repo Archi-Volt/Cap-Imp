@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Assistant IA{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script type="module">
+        window.iaServerUrl = "{{ ia_server_url }}";
+        window.SYMFONY_USERNAME = {{ app.user.username|e('js')|json_encode|raw }};
+        window.BASE_MESSAGE = {{ 'ia-pre-configured-message'|trans|json_encode|raw }};
+        window.csrfToken = {{ csrf_token("finalize_tables")|json_encode|raw }};
+        window.translations = {
+            you: {{ 'ia-you'|trans|json_encode|raw }},
+            assistant: {{ 'ia-assistant'|trans|json_encode|raw }},
+            request_error: {{ 'ia-request_error'|trans|json_encode|raw }},
+            suggested_tables: {{ 'ia-suggested_tables'|trans|json_encode|raw }},
+            tables_not_ok: {{ 'ia-tables_not_ok'|trans|json_encode|raw }}
+        };
+        import 'ia_chat';
+    </script>
+{% endblock %}
+
+{% block body %}
+<div id="chat-container" data-ia-server-url="{{ ia_server_url }}">
+  <h1>{{ 'ia-chat-title'|trans }}</h1>
+
+  <div id="chatbox"></div>
+
+  <div id="input-area">
+    <input type="text" id="question" class="form-control" placeholder="{{ 'ia-placeholder'|trans }}" aria-label="Saisir votre question pour l'assistant IA" />
+    <button class="btn btn-primary" data-action="ask" aria-label="Poser la question à l'assistant IA">{{ 'ia-send'|trans }}</button>
+
+    <div id="actionButtons" style="display: none;" aria-label="Actions de l'assistant">
+      <button class="btn btn-secondary me-2" data-action="continue" aria-label="Continuer la conversation">{{ 'ia-continue'|trans }}</button>
+      <button class="btn btn-success" data-action="finalize" aria-label="Finaliser et enregistrer les résultats">{{ 'ia-finalize'|trans }}</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,347 @@
+[
+  {
+    "step": 1,
+    "tab_title": "Votre produit",
+    "title": "Créez une page de presentation de votre produit !",
+    "image_1": "picto-Creez_page_pdt-lot1.png",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 2,
+    "tab_title": "Votre proposition",
+    "title": "Que souhaitez vous proposer ?",
+    "button_1_image": "picto-Jeu_donnees-lot1.png",
+    "button_1_title": "Jeu de données",
+    "button_1_value": "database",
+    "button_2_image": "picto-Tableau_de_bord-lot2.png",
+    "button_2_title": "Tableau de bord",
+    "button_2_value": "dashboard",
+    "button_3_image": "picto-Agent_IA-lot2.png",
+    "button_3_title": "Modèle/ Agent IA",
+    "button_3_value": "ia"
+  },
+  {
+    "step": 3,
+    "tab_title": "Proposer un produit est simple",
+    "image_1": "picto-ACC_Etape1-lot2.png",
+    "title_1": "1. Parlez nous de votre produit",
+    "text_1": "Donnez nous quelques informations de base, par exemple les objectifs principaux visés par votre produit",
+    "image_2": "picto-ACC_Etape2-lot2.png",
+    "title_2": "2. Faites en sorte de vous démarquer",
+    "text_2": "Ajoutez des captures d'écran et des cas d'usages concrets",
+    "image_3": "picto-ACC_Etape3-lot2.png",
+    "title_3": "3. Terminez et publiez",
+    "text_3": "Determinez les moyens d'utiliser votre produit, vérifiez et détails et publiez votre produit",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 4,
+    "tab_title": "Etape 1",
+    "desc": "Au cours de cette étape, nous allons vous demander toutes les informations basiques sur votre produit data",
+    "title": "1. Parlez nous de votre produit",
+    "button_mailto": "Discuter avec un superproducteur",
+    "text_button_mailto": "Vous pouvez aussi bénéficier des conseils d'un producteur confirmé si vous en ressentez le besoin",
+    "mail_object": "Aide pour la creation d'un data product",
+    "mail_body": "Je souhaite avoir de l'aide pour déclarer un produit sur la plateforme Cap-Imp. Pouvez vous me recontacter ?",
+    "button_next": "Suivant",
+    "image_easy": "picto-ACC_Etape1-lot2.png"
+  },
+  {
+    "step": 5,
+    "tab_title": "Etape 1",
+    "title": "Parmi les propositions suivantes, lesquelles décrivent le mieux votre produit ?",
+    "tags":[ 
+      {
+        "tag_1":{
+          "image":"picto-Indicateurs-lot1.png",
+          "text":"Indicateurs"
+        },
+        "tag_2":{
+          "image":"picto-Calculs_complexes-lot5.png",
+          "text":"Calculs complexes"
+        },
+        "tag_3":{
+          "image":"picto-Support_decision-lot5.png",
+          "text":"Support à la décision"
+        },
+        "tag_4":{
+          "image":"picto-Automatisation-lot5.png",
+          "text":"Automatisation"
+        },
+        "tag_5":{
+          "image":"picto-Prevision-lot5.png",
+          "text":"Prévision"
+        },
+        "tag_6":{
+          "image":"picto-Prediction-lot5.png",
+          "text":"Prédiction"
+        },
+        "tag_7":{
+          "image":"picto-Preconisation-lot5.png",
+          "text":"Préconisation"
+        },
+        "tag_8":{
+          "image":"picto-Prototype-lot5.png",
+          "text":"Prototype"
+        },
+        "tag_9":{
+          "image":"picto-Qualitatif-lot5.png",
+          "text":"Qualitatif"
+        },
+        "tag_10":{
+          "image":"picto-Temps_reel-lot5.png",
+          "text":"Temps réel"
+        },
+        "tag_11":{
+          "image":"picto-Standard-lot5.png",
+          "text":"Standard"
+        },
+        "tag_12":{
+          "image":"picto-Interoperabilite-lot5.png",
+          "text":"Interopérabilité"
+        }
+
+      }
+    ],
+    "button_next": "Suivant"
+  },
+  {
+    "step": 6,
+    "tab_title": "Etape 1",
+    "title": "Quels sont les concepts manipulés par ce produit ?",
+    "tags":[ 
+      {
+        "tag_1":{
+          "image":"picto-Client-lot3.png",
+          "text":"Client"
+        },
+        "tag_2":{
+          "image":"picto-Partenaire-lot3.png",
+          "text":"Collaborateur"
+        },
+        "tag_3":{
+          "image":"picto-Livraison-lot3.png",
+          "text":"Livraison"
+        },
+        "tag_4":{
+          "image":"picto-Fournisseur-lot3.png",
+          "text":"Fournisseur"
+        },
+        "tag_5":{
+          "image":"picto-Vente-lot3.png",
+          "text":"Vente"
+        },
+        "tag_6":{
+          "image":"picto-Achat-lot3.png",
+          "text":"Achat"
+        },
+        "tag_7":{
+          "image":"picto-PointVente-lot3.png",
+          "text":"Point de vente"
+        },
+        "tag_8":{
+          "image":"picto-Article-lot3.png",
+          "text":"Article"
+        },
+        "tag_9":{
+          "image":"picto-Stockage-lot3.png",
+          "text":"Stockage"
+        }                                        
+      }
+    ],
+    "button_next": "Suivant"
+  },
+  {
+    "step": 7,
+    "tab_title": "Etape 1",
+    "title": "Precisez les autres concepts si c'est important pour vos utilisateurs",
+    "desc": "Séparez les concepts par un point virgule, exemple : ",
+    "exemple": "véhicule; passager",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 8,
+    "tab_title": "Etape 1",
+    "title": "Quel est le domaine principal outillé par ce produit ?",
+    "button_mailto": "Consultez votre urbaniste en cas de question",
+    "mail_object": "Aide pour la affectation d'un domaine a un data product",
+    "mail_body": "Je suis en cours de création de produit Data dans Cap-Imp et je souhaite avoir de l'aide pour affecter mon produit data à un domaine data. Pouvez vous me recontacter ?",
+    "tags":[ 
+      {
+        "tag_1":{
+          "image":"picto-Marketing-lot4.png",
+          "text":"Marketing"
+        },
+        "tag_2":{
+          "image":"picto-Logistique-lot4.png",
+          "text":"Logistique"
+        },
+        "tag_3":{
+          "image":"picto-Ress_Humaines-lot4.png",
+          "text":"Ressources Humaines"
+        },
+        "tag_4":{
+          "image":"picto-Comptabilite-lot4.png",
+          "text":"Comptabilité-Finances"
+        },
+        "tag_5":{
+          "image":"picto-Ventes-lot4.png",
+          "text":"Ventes"
+        },
+        "tag_6":{
+          "image":"picto-Achats-lot4.png",
+          "text":"Achats"
+        },
+        "tag_7":{
+          "image":"picto-Systeme_infos-lot4.png",
+          "text":"Système d'informations"
+        },
+        "tag_8":{
+          "image":"picto-Recherche_Developpement-lot4.png",
+          "text":"Recherche-Développement"
+        }
+      }
+    ],
+    "button_next": "Suivant"
+  },
+  {
+    "step": 9,
+    "tab_title": "Etape 2",
+    "title": "2. Faites sortir votre produit du lot",
+    "text_1": "Au cours de cette étape, vous allez pouvoir proposer des cas d'usage et des écrans de votre produit",
+    "text_2": "Vous pourrez aussi ajouter un nom et une description à votre produit",
+    "button_next": "Suivant",
+    "image_easy": "picto-ACC_Etape2-lot2.png"
+  },
+  {
+    "step": 10,
+    "tab_title": "Etape 2",
+    "title": "Quels sont les cas d'usage de votre produit ?",
+    "tags":[ 
+      {
+        "tag_1":{
+          "image":"picto-Personnalisation_Marketing-lot6.png",
+          "text":"Personnalisation du Marketing"
+        },
+        "tag_2":{
+          "image":"picto-Analyse_Ventes-lot6.png",
+          "text":"Analyse des Ventes"
+        },
+        "tag_3":{
+          "image":"picto-Optimisation_chaine_approvisionnement-lot6.png",
+          "text":"Optimisation de la chaine d'approvisionnement"
+        },
+        "tag_4":{
+          "image":"picto-Amélioration_Exp_client-lot6.png",
+          "text":"Amélioration de l'expérience client"
+        },
+        "tag_5":{
+          "image":"picto-Analyse_concurrence-lot6.png",
+          "text":"Analyse de la concurrence"
+        },
+        "tag_6":{
+          "image":"picto-Analyse_RS-lot6.png",
+          "text":"Analyse des réseaux sociaux"
+        },
+        "tag_7":{
+          "image":"picto-Maintenance_predictive-lot6.png",
+          "text":"Maintenance prédictive"
+        },
+        "tag_8":{
+          "image":"picto-Optimisation_RH-lot6.png",
+          "text":"Oprimisation des ressources humaines"
+        }
+
+
+      }
+    ],
+    "button_next": "Suivant"
+  },
+  {
+    "step": 11,
+    "tab_title": "Etape 2",
+    "title": "Precisez d'autres cas d'usages qui pourraient interesser les utilisateurs.",
+    "desc": "Séparez les cas d'usages par un point virgule. exemple : ",
+    "exemple": "Optimiser les ventes; Monitorer la qualite produit",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 12,
+    "tab_title": "Etape 2",
+    "title": "Ajoutez des captures d'écran qui permettent aux futurs utilisateurs de se projeter",
+    "desc": "Indiquez les URL de l'écran séparés par des \";\"",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 13,
+    "tab_title": "Etape 2",
+    "title": "A présent, donnez un titre à votre produit data.",
+    "desc": "Votre titre",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 14,
+    "tab_title": "Etape 2",
+    "title": "Créez votre description.",
+    "desc": "Votre description",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 15,
+    "tab_title": "Etape 3",
+    "title": "3. Terminez et publiez.",
+    "text_1": "Vous avez pu décrire votre produit dans les deux étapes précédentes.",
+    "text_2": "Voyons maintenant à qui il s'adresse et comment le présenter à vos futurs utilisateurs.",
+    "button_next": "Suivant",
+    "image_easy": "picto-ACC_Etape3-lot2.png"
+  },
+  {
+    "step": 16,
+    "tab_title": "Etape 3",
+    "title": "Donnez des instructions claires sur l'utilisation de votre produit",
+    "desc": "Vous pouvez indiquer les étapes d'installation, de paramétrage et d'utilisation. Listez et numérotez chaque action",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 17,
+    "tab_title": "Etape 3",
+    "title": "Donnez accès à votre produit ou à une démo.",
+    "desc": "Saisissez l'URL du produit ou de la démo",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 18,
+    "tab_title": "Etape 3",
+    "title": "Informez vos utilisateurs des conditions d'utilisations.",
+    "text_1": "Indiquez les particularités de votre produit : périodes concernées, secteurs géographiques, secteurs métier, segments clients, ... ",
+    "text_2": "⚠️ Attention : Si l’outil permet d’identifier ou suivre des individus (ex : via des IDs utilisateurs ou des pixels de suivi), le traitement peut nécessiter une base légale autre que l’intérêt légitime (ex : consentement). Vérifiez avec votre DPO",
+    "text_3": "⚠️ Données sensibles : Si vous collectez des données de santé, ethnies, opinions politiques, etc., une analyse d’impact (PIA) est obligatoire. Ce formulaire ne couvre pas ces cas.",
+    "text_IA1": "En cas de produit utilisant de l'IA",
+    "text_IA2": "Niveau de risque : Classifiez votre IA (Inacceptable ❌ / Haut ⚠️ / Limité ✅). Haut risque = AIPD obligatoire.",
+    "text_IA3": "Transparence : Informez les utilisateurs qu’ils interagissent avec une IA.",
+    "text_IA4": "Supervision humaine : Obligatoire si l’IA influence des décisions impactant des individus.",
+    "text_IA5": "Documentation : Fiche descriptive des données + AIPD si risque élevé ou données sensibles.",
+    "text_IA6": "Sécurité : Accès restreint (RBAC), journalisation des requêtes/résultats, correction des biais.",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 19,
+    "tab_title": "Etape 3",
+    "title": "A qui est destiné votre produit ?",
+    "desc": "Indiquez les utilisateurs type de votre produit : missions des utilisateurs, compétences nécessaires, ...",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 20,
+    "tab_title": "Etape 3",
+    "title": "Quand le produit est-il disponible ?",
+    "desc": "Indiquez les fréquences de mises à jour, les horaires de disponibilité du produits, ...",
+    "button_next": "Suivant"
+  },
+  {
+    "step": 21,
+    "tab_title": "Fin",
+    "title": "Merci pour toutes ces informations, votre produit est maintenant prêt a être présenté au monde !",
+    "button_validate": "Valider"
+  }
+]

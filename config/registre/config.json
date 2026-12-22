@@ -1,0 +1,30 @@
+{
+  "registres": {
+    "rgpd": {
+      "label": "RGPD",
+      "filtres": {
+        "concepts": ["Client", "Fournisseur", "Collaborateur"]
+      },
+      "colonnes": [
+        { "label": "Nom",                    "champ": "productName" },
+        { "label": "Domaine",                "champ": "domaine" },
+        { "label": "Type de données",        "champ": "concepts" },
+        { "label": "Finalité du traitement", "champ": "productDescription", "style": "width: 50%;" },
+        { "label": "Consentement, conservation",   "champ": "productTermsofuse", "style": "width: 50%;"   }
+      ]
+    },
+    "ia_act": {
+      "label": "IA Act",
+      "filtres": {
+        "nature": "Modèle/Agent IA"
+      },
+      "colonnes": [
+        { "label": "Nom",                    "champ": "productName" },
+        { "label": "Domaine",                "champ": "domaine" },
+        { "label": "Type de données",        "champ": "concepts" },
+        { "label": "Finalité du traitement", "champ": "productDescription", "style": "width: 50%;" },
+        { "label": "Sensibilité",   "champ": "productTermsofuse", "style": "width: 50%;" }
+      ]
+    }
+  }
+}

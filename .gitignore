@@ -1,0 +1,40 @@
+
+###> symfony/framework-bundle ###
+/.env.dev
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+/tests/var/reports/
+
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+.phpunit.result.cache
+/phpunit.xml
+###< phpunit/phpunit ###
+
+###> symfony/phpunit-bridge ###
+.phpunit.result.cache
+###< symfony/phpunit-bridge ###
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###
+
+###> Custom ###
+.idea/
+desktop.ini
+TROUBLESHOOTING.md
+
+###> Dev ###
+.vibe/
+
+###> Environment files ###
+.env
+.env.*
+.phpunit.cache/test-results
